@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="我的个人项目与交互演示，记录具身智能、3D 高斯泼溅（3DGS）与三维空间感知的探索。">
+  <meta name="theme-color" content="#f6ece9">
+  <title>My Pages · 个人作品集</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem('pages-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('pages-language') === 'en') document.documentElement.lang = 'en';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./scripts/content.js" defer></script>
+  <script src="./scripts/demos.js" defer></script>
+  <script src="./scripts/motion.js" defer></script>
+  <script src="./scripts/main.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21v-1a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v1"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13.3A9.1 9.1 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12m-9-5 9 5 9-5M7.5 4.5l9 5"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="robot" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 3v4M9 12v3m6-3v3M1 12v3m22-3v3"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3.5 10a8.6 8.6 0 1 1 .6 6.5M3 4v6h6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="mark" viewBox="0 0 24 24"><path d="M10.6 2a3 3 0 0 1 2.8 0L22 6.6a1.1 1.1 0 0 1 0 2L13.4 13a3 3 0 0 1-2.8 0L2 8.6a1.1 1.1 0 0 1 0-2Z"/><path d="m2 12.1 8.6 4.5a3 3 0 0 0 2.8 0l8.6-4.5M2 16.9l8.6 4.5a3 3 0 0 0 2.8 0l8.6-4.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 5a1 1 0 0 1 1.5-.9L20 11.2a1 1 0 0 1 0 1.6L8.5 19.9A1 1 0 0 1 7 19Z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <a class="skip" href="#projects" data-en="Skip to projects">跳到项目</a>
+
+  <header class="bar">
+    <a class="wordmark" href="#home" aria-label="My Pages">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#mark"/></svg>
+      <span>My Pages</span>
+    </a>
+    <nav id="nav" aria-label="主导航">
+      <a href="#projects"><svg class="ic" aria-hidden="true"><use href="#grid"/></svg><span data-en="Projects">项目</span></a>
+      <a href="#about"><svg class="ic" aria-hidden="true"><use href="#person"/></svg><span data-en="About">关于我</span></a>
+    </nav>
+    <button type="button" id="theme" class="icon-button" aria-label="切换深色外观">
+      <svg class="ic in-light" aria-hidden="true"><use href="#moon"/></svg>
+      <svg class="ic in-dark" aria-hidden="true"><use href="#sun"/></svg>
+    </button>
+    <div class="segments languages" role="group" aria-label="语言">
+      <button type="button" data-language="zh-CN" lang="zh-CN" aria-pressed="true">中文</button>
+      <button type="button" data-language="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main id="landing">
+    <section class="hero wrap" id="home" aria-labelledby="headline">
+      <div class="hero-copy">
+        <a id="highlight" class="highlight" href="#projects" hidden></a>
+        <h1 id="headline" lang="en">WELCOME TO<br>MY PAGES</h1>
+        <p class="intro" data-en="I explore embodied AI and 3D perception. I’m using 3D Gaussian splatting to reconstruct objects from photos.">我关注具身智能与三维空间感知，&#10;尝试用 3DGS 从照片中重建物体。</p>
+        <a class="primary" href="#projects"><svg class="ic" aria-hidden="true"><use href="#down"/></svg><span data-en="View projects">查看项目</span></a>
+        <p class="mono count" id="counts"></p>
+      </div>
+      <div class="anchor" id="origin"><button id="motion" type="button" aria-label="暂停动画"></button></div>
+      <a class="hint mono" href="#projects">
+        <svg class="ic" aria-hidden="true"><use href="#down"/></svg>
+        <span data-en="Scroll for projects and research interests">向下滚动查看项目与研究兴趣</span>
+      </a>
+    </section>
+
+    <section class="part wrap" id="projects" aria-labelledby="work-title">
+      <div class="chapter">
+        <div class="anchor" aria-hidden="true"></div>
+        <h2 id="work-title" data-en="Projects">项目与探索</h2>
+        <p class="mono" id="filter-status" role="status"></p>
+      </div>
+      <div class="column">
+        <div class="segments filters" role="group" aria-label="按方向筛选"></div>
+        <div id="catalog"></div>
+        <noscript>请启用 JavaScript 查看项目和互动演示。</noscript>
+      </div>
+    </section>
+
+    <section class="part wrap" id="about" aria-labelledby="about-title">
+      <div class="chapter">
+        <div class="anchor" aria-hidden="true"></div>
+        <h2 id="about-title" data-en="About me">关于我</h2>
+        <div class="profile-links" id="contacts"></div>
+      </div>
+      <div class="column">
+        <p id="bio"></p>
+        <h3 class="group-title" data-en="Research interests">研究兴趣</h3>
+        <div class="interests" id="interests"></div>
+      </div>
+    </section>
+
+    <div id="motif" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <path id="bloom"/>
+        <g class="center-icon">
+          <path class="pause" d="M89 86v28m22-28v28" stroke="currentColor" stroke-width="6.2" stroke-linecap="round"/>
+          <path class="play" d="M89 84Q89 80 93 82L119 98Q122 100 119 102L93 118Q89 120 89 116Z" fill="currentColor"/>
+        </g>
+        <text x="100" y="120" text-anchor="middle" id="chapter-number">01</text>
+      </svg>
+    </div>
+  </main>
+
+  <main id="detail" class="wrap" aria-labelledby="view-title" hidden>
+    <a id="back" class="mono" href="#projects"><svg class="ic" aria-hidden="true"><use href="#forward"/></svg><span data-en="Back to projects">返回项目列表</span></a>
+    <article id="view-content"></article>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> My Pages</span>
+    <a href="#home"><span data-en="Back to home">回到首页</span><svg class="ic" aria-hidden="true"><use href="#down"/></svg></a>
+  </footer>
+  <dialog id="viewer" aria-labelledby="image-caption">
+    <button type="button" class="icon-button close" aria-label="关闭" autofocus><svg class="ic" aria-hidden="true"><use href="#close"/></svg></button>
+    <figure><img alt=""><figcaption id="image-caption"></figcaption></figure>
+  </dialog>
+</body>
+</html>
